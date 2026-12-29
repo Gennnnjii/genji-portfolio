@@ -34,7 +34,7 @@ export const certifications: readonly Certification[] = [
     badgeAlt: 'IT Specialist – Networking badge',
     badgeSrc: '/images/certifications/it-specialist-networking.png',
     plannedBadgeSource: '/images/certifications/it-specialist-networking.png',
-    certificateUrl: '/certifications/IT%20SPECIALIST%20-%20NETWORKING.pdf',
+    certificateUrl: '/certifications/it-specialist-networking.pdf',
     verificationUrl: null,
   },
   {
@@ -49,8 +49,7 @@ export const certifications: readonly Certification[] = [
     badgeAlt: 'CompTIA IT Fundamentals+ (ITF+) Certification badge',
     badgeSrc: '/images/certifications/comptia-itf-plus.png',
     plannedBadgeSource: '/images/certifications/comptia-itf-plus.png',
-    certificateUrl:
-      '/certifications/CompTIA%20IT%20Fundamentals%20(ITF+)%20Certification%20certificate.pdf',
+    certificateUrl: '/certifications/comptia-itf-plus.pdf',
     verificationUrl: null,
   },
   {
