@@ -10,7 +10,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative isolate overflow-hidden px-5 py-24 sm:px-8 sm:py-32 lg:px-10 lg:py-40"
+      className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-32"
       aria-labelledby="projects-title"
     >
       <div className="projects-section-grid pointer-events-none absolute inset-0 -z-20" aria-hidden="true" />
@@ -32,34 +32,21 @@ export function ProjectsSection() {
         >
           <div id="projects-title">
             <SectionHeading
-              eyebrow="PORTFOLIO / 003"
+              eyebrow="Portfolio"
               title="Featured"
-              accent="Project."
-              description="A recruiter-focused look at the workflows, integration work, and runtime quality behind Kevin’s flagship academic build."
+              accent="Projects."
+              description="A team capstone, an enterprise network and security lab, and a solo mobile app."
             />
           </div>
         </motion.div>
 
-        <div className="mt-16 lg:mt-24">
+        <div className="mt-12 lg:mt-16">
           {featuredProjects.map((project) => (
             <FeaturedProject key={project.id} project={project} />
           ))}
         </div>
 
         <SelectedProjects projects={selectedProjects} />
-
-        <motion.div
-          className="mt-24 flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.22em] text-slate-700 lg:mt-32"
-          initial={shouldReduceMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          aria-hidden="true"
-        >
-          <span>Selected work / {String(selectedProjects.length).padStart(2, '0')} modules</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-white/[0.08] to-transparent" />
-          <span>Next / Certifications</span>
-        </motion.div>
       </div>
     </section>
   )

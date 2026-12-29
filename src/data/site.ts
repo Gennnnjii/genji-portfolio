@@ -12,6 +12,10 @@ const linkedInUrl = 'https://www.linkedin.com/in/kevin-tolentino-46182a33a'
 export const siteConfig = {
   name: 'Kevin T. Tolentino',
   brand: 'GENJI',
+  headline: 'Network Engineering, IT Infrastructure & Cybersecurity',
+  secondarySkill: 'Full-Stack Development',
+  intro:
+    "I'm a 4th-year BS Information Technology student at National University, building hands-on skills in networks, security, and the systems that run on them.",
   contact: {
     email,
     location: 'Mabalacat City, Pampanga, Philippines',

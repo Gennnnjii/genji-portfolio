@@ -1,50 +1,39 @@
-export type AboutDetail = {
+export type AboutFact = {
   label: string
   value: string
-  code: string
-  featured?: boolean
 }
 
-export const aboutDetails: readonly AboutDetail[] = [
-  {
-    label: 'Primary Direction',
-    value: 'Network Engineering / Administration',
-    code: 'DIR-01',
-    featured: true,
-  },
-  {
-    label: 'Security Direction',
-    value: 'Cybersecurity / Network Security',
-    code: 'SEC-02',
-  },
-  {
-    label: 'Strong Capability',
-    value: 'Full-Stack Web Development',
-    code: 'DEV-03',
-  },
-  {
-    label: 'Current Status',
-    value: '4th-Year BS Information Technology',
-    code: 'EDU-04',
-  },
-  {
-    label: 'University',
-    value: 'National University',
-    code: 'NU-05',
-  },
-  {
-    label: 'Approach',
-    value: 'Build · Integrate · Test · Troubleshoot',
-    code: 'OPS-06',
-    featured: true,
-  },
+export type AboutExperience = {
+  eyebrow: string
+  role: string
+  organization: string
+  location: string
+  period: string
+  highlights: readonly string[]
+}
+
+export const aboutFacts: readonly AboutFact[] = [
+  { label: 'Primary Focus', value: 'Network Engineering & Administration' },
+  { label: 'Security Track', value: 'Cybersecurity & Network Security' },
+  { label: 'Additional Skill', value: 'Full-Stack Web Development' },
+  { label: 'Education', value: '4th-Year BSIT · National University – Clark' },
 ]
 
+export const aboutExperience: AboutExperience = {
+  eyebrow: 'Experience',
+  role: 'IT Support Intern',
+  organization: 'TaskUs',
+  location: 'Clark, Pampanga',
+  period: 'Nov 2026 – Jan 2027',
+  highlights: [
+    'Enterprise technical troubleshooting and live user/workstation issue resolution.',
+    'Structured incident documentation and daily IT support operations during required OJT hours.',
+  ],
+}
+
 export const aboutCopy = {
-  lead:
-    'I am an early-career IT professional and 4th-year BS Information Technology student at National University with hands-on experience across networking, cybersecurity fundamentals, full-stack web development, system integration, and database-backed applications.',
-  detail:
-    'My primary career direction is network engineering and cybersecurity, supported by a strong full-stack development capability and an additional interest in AI-assisted systems. I continue strengthening these skills through practical projects, testing, integration, and technical troubleshooting across frontend interfaces, REST APIs, databases, networks, and security controls.',
+  summary:
+    'Through hands-on labs and projects, I focus on how networks are designed, secured, and maintained — routing, segmentation, access control, and troubleshooting. Full-stack project work adds a practical view of the applications and APIs that run on that infrastructure.',
   philosophy:
     'I enjoy understanding how systems work together — from interfaces and APIs to databases, networks, and security controls.',
 } as const

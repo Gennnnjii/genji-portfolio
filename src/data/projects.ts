@@ -1,57 +1,43 @@
 export type ProjectMediaItem = {
   id: string
   label: string
-  code: string
   description: string
   alt: string
   src: string | null
   plannedSource: string
-}
-
-export type ProjectTechGroup = {
-  label: string
-  items: readonly string[]
+  objectPosition?: 'top' | 'center'
 }
 
 export type ProjectContributionGroup = {
-  code: string
   title: string
-  summary: string
   items: readonly string[]
 }
 
 export type ProjectWorkflowStep = {
-  code: string
   title: string
   description: string
 }
 
 export type ProjectSystemLayer = {
-  code: string
   title: string
   detail: string
 }
 
 export type FeaturedProjectData = {
   id: string
-  index: string
   name: string
   subtitle: string
   type: string
   role: string
-  roleFocus: readonly string[]
-  status: string
   overview: string
   ownershipNote: string
   media: readonly ProjectMediaItem[]
-  technology: readonly ProjectTechGroup[]
+  technologies: readonly string[]
   contributions: readonly ProjectContributionGroup[]
   workflow: readonly ProjectWorkflowStep[]
   integration: {
-    title: string
     summary: string
     layers: readonly ProjectSystemLayer[]
-    checkpoints: readonly string[]
   }
   repository: {
     label: string
@@ -62,192 +48,157 @@ export type FeaturedProjectData = {
 export const featuredProjects: readonly FeaturedProjectData[] = [
   {
     id: 'affordahomes',
-    index: '001',
     name: 'AFFORDAHOMES',
-    subtitle: 'Web-Based Property, Client, and Sales Management Platform for Fiesta Communities',
+    subtitle: 'Property, Client, and Sales Management Platform for Fiesta Communities',
     type: 'Academic Capstone Project',
     role: 'Front-End Developer & System Integrator',
-    roleFocus: ['Frontend Development', 'API Integration', 'QA & Runtime Testing'],
-    status: 'Flagship Capstone',
     overview:
-      'AFFORDAHOMES is a web-based real estate management platform developed around Fiesta Communities workflows. It connects homebuyers, property agents, and administrators in one system, centralizing property-sales and client-service work that might otherwise be split across separate or manual processes.',
+      'A web-based real estate platform built around Fiesta Communities workflows, connecting homebuyers, property agents, and administrators in one system for property sales and client service.',
     ownershipNote:
-      'Kevin contributed selected frontend workflows, cross-role integrations, and runtime quality work as part of a wider team-built system.',
+      'Team-built capstone: I contributed selected frontend workflows, cross-role API integration, and runtime QA. The Nexia chatbot and Gemini-powered features belong to the wider team system.',
     media: [
       {
         id: 'public-property',
         label: 'Public Property',
-        code: 'VIEW / 01',
         description: 'Property discovery and detail experience',
         alt: 'Public property browsing interface in AFFORDAHOMES',
         src: '/images/projects/affordahomes/public-property.png',
         plannedSource: '/images/projects/affordahomes/public-property.png',
+        objectPosition: 'top',
       },
       {
         id: 'client-dashboard',
         label: 'Client Dashboard',
-        code: 'VIEW / 02',
         description: 'Client requests and appointment visibility',
         alt: 'Client dashboard in AFFORDAHOMES',
         src: '/images/projects/affordahomes/client-dashboard.png',
         plannedSource: '/images/projects/affordahomes/client-dashboard.png',
+        objectPosition: 'top',
       },
       {
         id: 'site-visit',
         label: 'Site Visit',
-        code: 'FLOW / 03',
         description: 'Site-visit request workflow',
         alt: 'AFFORDAHOMES site-visit request interface',
         src: '/images/projects/affordahomes/site-visit.png',
         plannedSource: '/images/projects/affordahomes/site-visit.png',
+        objectPosition: 'top',
       },
       {
         id: 'cas',
         label: 'CAS',
-        code: 'FLOW / 04',
         description: 'Client Appointment Slip lifecycle',
         alt: 'AFFORDAHOMES Client Appointment Slip interface',
         src: '/images/projects/affordahomes/cas-slip.png',
         plannedSource: '/images/projects/affordahomes/cas-slip.png',
+        objectPosition: 'center',
       },
       {
         id: 'agent-property',
         label: 'Agent Property',
-        code: 'OPS / 05',
         description: 'Property and gallery management',
         alt: 'Agent property management interface in AFFORDAHOMES',
         src: '/images/projects/affordahomes/agent-property.png',
         plannedSource: '/images/projects/affordahomes/agent-property.png',
+        objectPosition: 'top',
       },
       {
         id: 'agent-dashboard',
         label: 'Agent Dashboard',
-        code: 'OPS / 06',
         description: 'Client, listing, reservation, and site-visit overview',
         alt: 'Agent dashboard interface in AFFORDAHOMES',
         src: '/images/projects/affordahomes/agent-dashboard.png',
         plannedSource: '/images/projects/affordahomes/agent-dashboard.png',
+        objectPosition: 'top',
       },
       {
         id: 'admin-dashboard',
         label: 'Admin Dashboard',
-        code: 'OPS / 07',
         description: 'Administrative workflow overview',
         alt: 'AFFORDAHOMES administrator dashboard interface',
         src: '/images/projects/affordahomes/admin-dashboard.png',
         plannedSource: '/images/projects/affordahomes/admin-dashboard.png',
+        objectPosition: 'top',
       },
     ],
-    technology: [
-      {
-        label: 'Frontend',
-        items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Router', 'TanStack Query'],
-      },
-      {
-        label: 'Backend',
-        items: ['PHP', 'Laravel', 'REST APIs'],
-      },
-      {
-        label: 'Database',
-        items: ['MariaDB', 'MySQL'],
-      },
-      {
-        label: 'Delivery',
-        items: ['Git', 'GitHub', 'Feature Branches', 'Pull Requests', 'Runtime Testing'],
-      },
-      {
-        label: 'Wider System',
-        items: ['Nexia Chatbot', 'Gemini-Powered Functionality'],
-      },
+    technologies: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'TanStack Router',
+      'TanStack Query',
+      'PHP',
+      'Laravel',
+      'REST APIs',
+      'MariaDB / MySQL',
+      'Git & GitHub',
     ],
     contributions: [
       {
-        code: 'BUILD / 01',
         title: 'Property & Client Workflows',
-        summary: 'Implemented user-facing flows that connect property discovery with client service.',
         items: [
-          'Agent property creation, updates, guarded deletion, and gallery management',
-          'Client Inquiry and Request Site Visit workflows',
-          'Client appointments, history, detail views, and CAS handling',
-          'Accomplishment information and signed-copy visibility',
+          'Agent property management with guarded deletion and galleries',
+          'Client inquiry and site-visit request flows',
+          'Appointments, history, and CAS handling',
         ],
       },
       {
-        code: 'LINK / 02',
         title: 'Cross-Role Integration',
-        summary: 'Connected shared lifecycle data across client, agent, and administrator surfaces.',
         items: [
           'Agent appointment and CAS integration',
-          'Admin Appointments and Agent Management',
-          'Admin property guarded deletion and leaderboards',
-          'Protected-route and REST API integration',
+          'Admin appointments, agent management, and leaderboards',
+          'Protected routes connected to REST APIs',
         ],
       },
       {
-        code: 'VERIFY / 03',
         title: 'Resilience & QA',
-        summary: 'Helped make integrated workflows understandable and dependable at runtime.',
         items: [
           'Loading, error, empty, and success states',
-          'TanStack Query cache management and invalidation',
-          'Responsive desktop and mobile behavior',
-          'Runtime, regression, and frontend/backend contract testing',
+          'TanStack Query caching and invalidation',
+          'Runtime, regression, and API contract testing',
         ],
       },
     ],
     workflow: [
       {
-        code: '01',
         title: 'Inquiry',
-        description: 'A client starts a structured request from a property context.',
+        description: 'A client starts a request from a property.',
       },
       {
-        code: '02',
         title: 'Site Visit',
-        description: 'Visit intent and scheduling details move into agent handling.',
+        description: 'Visit details move to agent handling.',
       },
       {
-        code: '03',
         title: 'Appointment',
-        description: 'Lifecycle details remain visible across client and agent views.',
+        description: 'Status stays in sync across client and agent views.',
       },
       {
-        code: '04',
         title: 'CAS',
-        description: 'CAS records, preview or print behavior, and signed-copy status close the loop.',
+        description: 'Slip preview, printing, and signed-copy status close the loop.',
       },
     ],
     integration: {
-      title: 'Keeping one workflow consistent across every layer.',
       summary:
-        'The core challenge was not an isolated screen—it was preserving the same business state from typed frontend models through REST contracts to database-backed lifecycle rules.',
+        'The core challenge was keeping one business state consistent — from typed frontend models through REST contracts to database-backed lifecycle rules.',
       layers: [
         {
-          code: 'UI / 01',
           title: 'Frontend',
-          detail: 'Typed models, protected routes, interface states, and query-driven updates.',
+          detail: 'Typed models, protected routes, and query-driven updates.',
         },
         {
-          code: 'API / 02',
           title: 'REST API',
-          detail: 'Route audits, request and response contracts, validation, and business rules.',
+          detail: 'Route audits, request/response contracts, and validation.',
         },
         {
-          code: 'DATA / 03',
           title: 'Database',
-          detail: 'Actual persisted state checked against appointment and CAS lifecycle behavior.',
+          detail: 'Persisted state checked against appointment and CAS rules.',
         },
-      ],
-      checkpoints: [
-        'Audited routes and response contracts',
-        'Validated real API and database behavior',
-        'Tested cache invalidation and refresh paths',
-        'Reviewed runtime behavior and Git diffs before delivery',
       ],
     },
     repository: {
       label: 'Private Academic Repository',
-      note: 'Source code availability is subject to project and team permissions.',
+      note: 'Source code availability is subject to team permissions.',
     },
   },
 ]
@@ -267,16 +218,12 @@ export type SelectedProjectMediaItem = {
 
 export type SelectedProjectData = {
   id: string
-  index: string
   title: string
   context: string
-  category: string
   description: string
-  focus: string
   technologies: readonly string[]
   highlights: readonly string[]
   workflow: readonly string[]
-  endpoints?: readonly string[]
   prominence: SelectedProjectProminence
   accent: SelectedProjectAccent
   media: {
@@ -294,45 +241,28 @@ export type SelectedProjectData = {
 export const selectedProjects: readonly SelectedProjectData[] = [
   {
     id: 'networking-security-lab',
-    index: '002',
     title: 'Enterprise Networking & Security Lab',
     context: 'Hands-On Enterprise Lab',
-    category: 'Cisco Packet Tracer • Network Engineering • Cybersecurity',
     description:
-      'Designed and configured a multi-site enterprise network in Cisco Packet Tracer spanning headquarters, remote branches, a data center, DMZ, and Operational Technology environment, with dynamic routing, secure device administration, segmentation, firewall policies, centralized logging, and end-to-end validation.',
-    focus: 'Multi-Site Routing · Firewall Segmentation · Infrastructure Hardening',
+      'A multi-site enterprise network in Cisco Packet Tracer — headquarters, remote branches, a data center, DMZ, and an OT zone — with dynamic routing, segmentation, firewalls, and centralized logging.',
     technologies: [
       'Cisco Packet Tracer',
       'OSPF',
-      'IPv4 Addressing',
-      'VLANs',
-      '802.1Q',
+      'VLANs / 802.1Q',
       'Cisco ASA',
       'ISA-3000',
-      'Purdue Model Segmentation',
       'Extended ACLs',
       'DHCP',
-      'SSH',
+      'SSHv2',
       'Port Security',
       'Syslog / SIEM',
-      'Serial WAN',
-      'Network Troubleshooting',
     ],
     highlights: [
-      'Configured multi-site OSPF dynamic routing and point-to-point serial WAN links across enterprise networks',
-      'Implemented VLAN segmentation, 802.1Q subinterfaces, and DHCP services for remote branch environments',
-      'Deployed Cisco ASA firewall for enterprise DMZ segmentation and ISA-3000 firewall for Operational Technology protection',
-      'Applied Purdue Model security segmentation, extended ACL enforcement, and ICMP inspection rules',
-      'Hardened network devices using SSHv2, RSA keys, local authentication, switch Port Security, and PortFast',
-      'Established centralized syslog logging through a SIEM server, integrated honeypot and historian servers, and validated end-to-end policies',
+      'Configured multi-site OSPF routing over serial WAN links, with VLANs, 802.1Q subinterfaces, and DHCP at the branches',
+      'Segmented the DMZ with a Cisco ASA and the OT zone with an ISA-3000, using Purdue Model zoning and extended ACLs',
+      'Hardened devices with SSHv2, local authentication, and Port Security, then centralized syslog to a SIEM and validated policies end to end',
     ],
-    workflow: [
-      'Addressing & Segmentation',
-      'Routing & WAN Connectivity',
-      'Device Hardening',
-      'Firewall & Access Control',
-      'Verification & Troubleshooting',
-    ],
+    workflow: ['Addressing', 'Routing', 'Hardening', 'Firewalls', 'Verification'],
     prominence: 'primary',
     accent: 'cyan',
     media: {
@@ -346,26 +276,22 @@ export const selectedProjects: readonly SelectedProjectData[] = [
   },
   {
     id: 'campusfind',
-    index: '003',
     title: 'CampusFind — Campus Lost & Found App',
     context: 'Solo Academic Final Project',
-    category: 'Mobile Development / Firebase',
     description:
-      'A Flutter Android lost-and-found application designed for campus use, combining authenticated reporting, real-time Firestore data, search and filtering, possible item matching, AI-assisted match explanations, and a role-based claiming workflow through the Campus Security Office.',
-    focus: 'Report · Match · Claim · Resolve',
+      'A Flutter Android app for campus lost-and-found: authenticated reporting, real-time Firestore data, possible matches with AI-assisted explanations, and a Campus Security claiming workflow.',
     technologies: [
       'Flutter',
       'Dart',
-      'Firebase Authentication',
+      'Firebase Auth',
       'Cloud Firestore',
       'Provider',
       'Firestore Security Rules',
     ],
     highlights: [
-      'Built authenticated Lost and Found reporting flows with Firebase Authentication and Cloud Firestore persistence',
-      'Used Provider and real-time Firestore streams to keep report data and interface state synchronized',
-      'Added search and All / Lost / Found filters, rule-based possible matches, and Firebase-based AI-assisted match explanations',
-      'Enforced owner and Campus Security Admin boundaries with Firestore Security Rules, including Recovered and Returned status updates; built and tested a release Android APK',
+      'Built authenticated Lost and Found reporting with Firebase Authentication and Cloud Firestore',
+      'Kept data and UI in sync with Provider and real-time streams, plus search, filters, and rule-based matching',
+      'Enforced owner and Campus Security Admin boundaries with Firestore Security Rules; built and tested a release APK',
     ],
     workflow: ['Register', 'Report', 'Browse', 'Match', 'Claim', 'Resolve'],
     prominence: 'primary',
