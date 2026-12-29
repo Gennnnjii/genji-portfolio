@@ -11,11 +11,11 @@ export function SelectedProjects({ projects }: SelectedProjectsProps) {
 
   return (
     <section
-      className="selected-projects relative mt-28 border-t border-white/[0.08] pt-20 lg:mt-40 lg:pt-28"
+      className="selected-projects relative mt-20 border-t border-white/[0.08] pt-16 lg:mt-28 lg:pt-20"
       aria-labelledby="selected-projects-title"
     >
       <motion.div
-        className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+        className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
@@ -24,24 +24,21 @@ export function SelectedProjects({ projects }: SelectedProjectsProps) {
         <div>
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-gradient-to-r from-cyan-300 to-transparent" aria-hidden="true" />
-            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-200/60">
-              Selected work / Supporting projects
-            </p>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-200/85">More projects</p>
           </div>
           <h3
             id="selected-projects-title"
-            className="mt-5 text-3xl font-bold tracking-[-0.045em] text-white sm:text-4xl lg:text-5xl"
+            className="mt-4 text-3xl font-bold tracking-[-0.045em] text-white sm:text-4xl"
           >
             Additional Academic Projects
           </h3>
         </div>
-        <p className="max-w-md text-xs leading-6 text-slate-600 sm:text-right">
-          Focused academic work across networking, security, and mobile Firebase
-          development—supporting the flagship case study above.
+        <p className="max-w-sm text-sm leading-6 text-slate-400 sm:text-right">
+          Hands-on networking, security, and mobile development work.
         </p>
       </motion.div>
 
-      <div className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-12">
+      <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-12">
         {projects.map((project, index) => (
           <SelectedProjectCard key={project.id} project={project} index={index} />
         ))}

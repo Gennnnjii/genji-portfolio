@@ -4,19 +4,20 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { CertificationCard } from './CertificationCard'
 import { EducationPanel } from './EducationPanel'
 
+const coreCertifications = certifications.filter(
+  (certification) => certification.section === 'core',
+)
+const ciscoCredentials = certifications.filter(
+  (certification) => certification.section === 'cisco',
+)
+
 export function CertificationsSection() {
   const shouldReduceMotion = useReducedMotion()
-  const networkCredentials = certifications.filter(
-    (certification) => certification.section === 'network',
-  )
-  const generalItCredentials = certifications.filter(
-    (certification) => certification.section === 'general-it',
-  )
 
   return (
     <section
       id="certifications"
-      className="relative isolate overflow-hidden px-5 py-24 sm:px-8 sm:py-32 lg:px-10 lg:py-40"
+      className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-28 lg:px-10 lg:py-32"
       aria-labelledby="certifications-title"
     >
       <div className="credentials-section-grid pointer-events-none absolute inset-0 -z-20" aria-hidden="true" />
@@ -38,75 +39,60 @@ export function CertificationsSection() {
         >
           <div id="certifications-title">
             <SectionHeading
-              eyebrow="CREDENTIALS / 004"
+              eyebrow="Credentials"
               title="Certifications"
               accent="& Education."
-              description="Credential evidence supporting Kevin’s developing direction in networking, network security, and information technology—paired with his current academic position."
+              description="Verified networking, IT, and ICT credentials alongside my current BSIT studies."
             />
           </div>
         </motion.div>
 
-        <div className="mt-16 lg:mt-24">
-          <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-200/55">
-                Credential matrix / Network track
-              </p>
-              <h3 className="mt-3 text-2xl font-bold tracking-[-0.035em] text-white sm:text-3xl">
-                Networking-aligned credentials
+        <div className="mt-12 space-y-14 lg:mt-16 lg:space-y-16">
+          <div>
+            <div className="mb-5 flex flex-col gap-2 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-end sm:justify-between">
+              <h3 className="text-xl font-bold tracking-[-0.03em] text-white sm:text-2xl">
+                Industry &amp; Competency Certifications
               </h3>
+              <p className="text-sm text-slate-400">
+                Core networking, IT fundamentals, and ICT assessments.
+              </p>
             </div>
-            <p className="max-w-md text-xs leading-6 text-slate-600 sm:text-right">
-              Five Cisco learning credentials and one networking certification supporting Kevin’s
-              primary professional direction.
-            </p>
+
+            <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {coreCertifications.map((certification, index) => (
+                <CertificationCard
+                  key={certification.id}
+                  certification={certification}
+                  index={index}
+                />
+              ))}
+            </div>
           </div>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-12">
-            {networkCredentials.map((certification, index) => (
-              <CertificationCard
-                key={certification.id}
-                certification={certification}
-                index={index}
-              />
-            ))}
-          </div>
-        </div>
+          <div>
+            <div className="mb-5 flex flex-col gap-2 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-end sm:justify-between">
+              <h3 className="text-xl font-bold tracking-[-0.03em] text-white sm:text-2xl">
+                Cisco Networking Academy
+              </h3>
+              <p className="text-sm text-slate-400">
+                Five networking and security learning credentials.
+              </p>
+            </div>
 
-        <div className="mt-16 lg:mt-20">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-cyan-200/50">
-              IT / ICT Credentials
-            </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-cyan-300/15 to-transparent" aria-hidden="true" />
+            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {ciscoCredentials.map((certification, index) => (
+                <CertificationCard
+                  key={certification.id}
+                  certification={certification}
+                  index={index}
+                  compact
+                />
+              ))}
+            </div>
           </div>
-          <div className="grid gap-4 lg:grid-cols-12">
-            {generalItCredentials.map((certification, index) => (
-              <CertificationCard
-                key={certification.id}
-                certification={certification}
-                index={networkCredentials.length + index}
-              />
-            ))}
-          </div>
-        </div>
 
-        <div className="mt-24 lg:mt-32">
           <EducationPanel />
         </div>
-
-        <motion.div
-          className="mt-24 flex items-center gap-4 font-mono text-[9px] uppercase tracking-[0.22em] text-slate-700 lg:mt-32"
-          initial={shouldReduceMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          aria-hidden="true"
-        >
-          <span>Credentials / Recorded</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-white/[0.08] to-transparent" />
-          <span>Next / Contact</span>
-        </motion.div>
       </div>
     </section>
   )

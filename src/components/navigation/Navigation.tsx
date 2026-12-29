@@ -155,20 +155,13 @@ export function Navigation() {
                   href={item.href}
                   onClick={(event) => handleNavigation(event, item.href)}
                   aria-current={activeSection === sectionId ? 'page' : undefined}
-                  className="group relative inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-[13px] font-medium text-slate-400 transition-colors duration-200 hover:text-white"
+                  className="group relative inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-[13px] font-medium text-slate-300 transition-colors duration-200 hover:text-white"
                 >
                   {item.label}
                   <span className="absolute inset-x-3 -bottom-[17px] h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent transition-transform duration-300 group-hover:scale-x-100" />
                 </a>
               )
             })}
-          </div>
-
-          <div className="hidden items-center gap-2 md:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]" />
-            <span className="font-mono text-[10px] tracking-[0.16em] text-slate-500">
-              EARLY CAREER // IT
-            </span>
           </div>
 
           <button
@@ -217,16 +210,13 @@ export function Navigation() {
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-colors ${
                         activeSection === sectionId
                           ? 'bg-cyan-300/[0.07] text-cyan-100'
-                          : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
+                          : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'
                       }`}
                       initial={shouldReduceMotion ? false : { opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: shouldReduceMotion ? 0 : index * 0.035 }}
                     >
                       <span>{item.label}</span>
-                      <span className="font-mono text-[10px] text-slate-600">
-                        0{index + 1}
-                      </span>
                     </motion.a>
                   )
                 })}

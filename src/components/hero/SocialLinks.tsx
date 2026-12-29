@@ -7,10 +7,10 @@ export function SocialLinks() {
 
   return (
     <div className="flex items-center gap-3" role="group" aria-label="Social links">
-      <span className="mr-1 hidden font-mono text-[10px] uppercase tracking-[0.2em] text-slate-600 sm:block">
+      <span className="mr-1 hidden font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400 sm:block">
         Connect
       </span>
-      <span className="mr-1 hidden h-px w-8 bg-white/10 sm:block" aria-hidden="true" />
+      <span className="mr-1 hidden h-px w-8 bg-white/15 sm:block" aria-hidden="true" />
       {siteConfig.socialLinks.map((link) => (
         <motion.a
           key={link.label}

@@ -3,21 +3,24 @@ import type { Certification } from '../../data/certifications'
 
 type CertificationVisualProps = {
   certification: Certification
+  compact?: boolean
 }
 
-export function CertificationVisual({ certification }: CertificationVisualProps) {
+export function CertificationVisual({ certification, compact = false }: CertificationVisualProps) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
     <div
-      className="credential-visual relative grid min-h-44 place-items-center overflow-hidden rounded-2xl border border-white/[0.07]"
+      className={`credential-visual relative z-10 flex items-center justify-center overflow-hidden rounded-2xl border border-white/[0.07] p-4 ${
+        compact ? 'h-36' : 'h-40'
+      }`}
       data-accent={certification.accent}
     >
       {certification.badgeSrc ? (
         <img
           src={certification.badgeSrc}
           alt={certification.badgeAlt}
-          className="h-full max-h-48 w-full object-contain p-6"
+          className="relative z-10 max-h-full max-w-full object-contain"
           loading="lazy"
           decoding="async"
         />
@@ -46,19 +49,13 @@ export function CertificationVisual({ certification }: CertificationVisualProps)
           </svg>
 
           <div className="relative text-center">
-            <div className="credential-mark relative mx-auto grid h-20 w-20 place-items-center rounded-[1.35rem] border border-current/20 bg-current/[0.035] sm:h-24 sm:w-24">
-              <span className="absolute inset-2 rotate-45 border border-current/[0.08]" />
-              <span className="relative font-mono text-[11px] font-bold tracking-[0.14em]">
+            <div className="credential-mark relative mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-current/20 bg-current/[0.035]">
+              <span className="relative font-mono text-xs font-bold tracking-[0.12em]">
                 {certification.mark}
               </span>
             </div>
-            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.22em] text-slate-700">
-              Badge artwork / Reserved
-            </p>
+            <p className="mt-2.5 text-xs text-slate-400">Badge reserved</p>
           </div>
-
-          <span className="absolute left-3 top-3 h-4 w-4 border-l border-t border-current/20" />
-          <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-current/20" />
         </div>
       )}
     </div>

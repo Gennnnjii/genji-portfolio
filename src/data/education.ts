@@ -2,38 +2,40 @@ export type EducationRecord = {
   institution: string
   degree: string
   currentLevel: string
-  expectedGraduation: string
+  timeline: string
   professionalDirection: string
+}
+
+export type HonorStat = {
+  value: string
+  label: string
 }
 
 export type AcademicRecognition = {
   title: string
+  period: string
+  headline: string
   summary: string
-  recordedTerms: readonly string[]
-  verificationNote: string
+  stats: readonly HonorStat[]
 }
 
 export const education: EducationRecord = {
-  institution: 'National University',
+  institution: 'National University – Clark',
   degree: 'Bachelor of Science in Information Technology (BSIT)',
   currentLevel: '4th Year / Graduating Student',
-  expectedGraduation: 'April–June 2027',
+  timeline: 'Aug 2023 – Expected Jun 2027',
   professionalDirection: 'Network Engineering / Network Administration',
 }
 
 export const academicRecognition: AcademicRecognition = {
-  title: 'Academic Recognition Across Multiple Terms',
+  title: 'Academic Recognition',
+  period: 'AY 2023–2026',
+  headline: "7× Dean's List Awardee",
   summary:
-    'Recognition has been recorded across seven academic terms while Kevin progresses through the BSIT program.',
-  recordedTerms: [
-    'Term 01',
-    'Term 02',
-    'Term 03',
-    'Term 04',
-    'Term 05',
-    'Term 06',
-    'Term 07',
+    'Recognized across academic years 2023–2026 for consistent academic standing in the BSIT program.',
+  stats: [
+    { value: '7×', label: "Dean's Lister" },
+    { value: '4×', label: 'First Honors' },
+    { value: '3×', label: 'Second Honors' },
   ],
-  verificationNote:
-    'Official award titles will be added after verification from university records.',
 }

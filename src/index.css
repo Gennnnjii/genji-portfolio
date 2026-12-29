@@ -295,21 +295,10 @@ button:focus-visible {
 
 .project-media-surface {
   background:
-    linear-gradient(rgba(82, 205, 233, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(82, 205, 233, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at 50% 45%, rgba(30, 171, 211, 0.07), transparent 34%),
+    linear-gradient(rgba(82, 205, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(82, 205, 233, 0.03) 1px, transparent 1px),
     #03090e;
-  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
-}
-
-.project-media-surface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(to right, rgba(2, 7, 11, 0.6), transparent 16%, transparent 84%, rgba(2, 7, 11, 0.6)),
-    linear-gradient(to bottom, rgba(2, 7, 11, 0.42), transparent 18%, transparent 82%, rgba(2, 7, 11, 0.6));
+  background-size: 42px 42px, 42px 42px;
 }
 
 .project-panel {
@@ -515,17 +504,9 @@ button:focus-visible {
   background:
     linear-gradient(rgba(70, 197, 225, 0.032) 1px, transparent 1px),
     linear-gradient(90deg, rgba(70, 197, 225, 0.032) 1px, transparent 1px),
-    radial-gradient(circle at 50% 45%, color-mix(in srgb, currentColor 8%, transparent), transparent 43%),
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, currentColor 6%, transparent), transparent 46%),
     #03090e;
   background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
-}
-
-.selected-project-visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 48%, transparent 18%, rgba(2, 7, 11, 0.7) 77%);
 }
 
 .selected-project-mark {
@@ -533,19 +514,11 @@ button:focus-visible {
   box-shadow: 0 0 42px color-mix(in srgb, currentColor 10%, transparent);
 }
 
-.selected-project-card[data-prominence="primary"] .selected-project-visual {
-  min-height: 24rem;
-}
-
 .selected-project-card[data-prominence="supporting"] .selected-project-visual {
   min-height: 11rem;
 }
 
 @media (max-width: 767px) {
-  .selected-project-card[data-prominence="primary"] .selected-project-visual {
-    min-height: 12rem;
-  }
-
   .selected-project-card[data-prominence="supporting"] .selected-project-visual {
     min-height: 10rem;
   }
