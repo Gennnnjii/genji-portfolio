@@ -24,7 +24,7 @@ export const aboutExperience: AboutExperience = {
   role: 'IT Support Intern',
   organization: 'TaskUs',
   location: 'Clark, Pampanga',
-  period: 'Nov 2026 – Jan 2027',
+  period: 'Nov 2026 – Present',
   highlights: [
     'Enterprise technical troubleshooting and live user/workstation issue resolution.',
     'Structured incident documentation and daily IT support operations during required OJT hours.',
